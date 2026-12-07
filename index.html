@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081827">
+  <meta name="description" content="Sallieu Kamara is an ICT and graphics design professional in Freetown, Sierra Leone, specializing in visual communication, web development, IT support, and training.">
+  <title>Sallieu Kamara — ICT &amp; Graphics Design Professional</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #081827;
+      --ink: #f1f5f9;
+      --muted: #a7b5c4;
+      --line: #263b50;
+      --navy-deep: #050e18;
+      --yellow: #ffd34d;
+      --yellow-soft: #ffe47a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse at 82% 12%, rgba(35, 101, 156, .22), transparent 34%),
+        linear-gradient(rgba(139, 173, 202, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 173, 202, .035) 1px, transparent 1px);
+      background-size: auto, 46px 46px, 46px 46px;
+      background-attachment: fixed;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.06em;
+      text-decoration: none;
+    }
+    .brand span { color: var(--yellow); }
+    .nav { display: flex; align-items: center; gap: 34px; }
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav a:hover, .nav a:focus-visible { color: var(--ink); }
+    .nav .nav-contact {
+      padding: 11px 17px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+    }
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .hero {
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 64px;
+      padding-block: 84px 95px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 4px #ffd34d30;
+    }
+    h1 {
+      max-width: 700px;
+      margin: 24px 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(60px, 8.5vw, 106px);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .96;
+    }
+    h1 em { color: var(--yellow); font-weight: 400; }
+    .intro {
+      max-width: 490px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 20px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--yellow-soft); }
+    .text-link { font-size: 13px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .cv-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 19px;
+      border: 1px solid var(--yellow);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--yellow);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .cv-button:hover { transform: translateY(-2px); background: var(--yellow); color: var(--paper); }
+    .portrait-card {
+      position: relative;
+      min-height: 370px;
+      overflow: hidden;
+      border-radius: 48% 48% 8px 8px;
+      background: #102b43;
+      isolation: isolate;
+    }
+    .portrait-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+    }
+    .portrait-card::before {
+      position: absolute;
+      z-index: -1;
+      top: 35px;
+      left: 50%;
+      width: 290px;
+      height: 290px;
+      border: 1px solid #355672;
+      border-radius: 50%;
+      content: "";
+      transform: translateX(-50%);
+    }
+    .portrait-card::after {
+      position: absolute;
+      z-index: -1;
+      right: -40px;
+      bottom: -155px;
+      left: -40px;
+      height: 310px;
+      border-radius: 50% 50% 0 0;
+      background: var(--yellow);
+      content: "";
+      display: none;
+    }
+    .portrait-orbit {
+      position: absolute;
+      top: 82px;
+      left: 50%;
+      width: 205px;
+      height: 205px;
+      border: 1px dashed #52728d;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+    .portrait-initials {
+      position: absolute;
+      top: 117px;
+      left: 50%;
+      display: grid;
+      width: 135px;
+      height: 135px;
+      place-items: center;
+      border: 1px solid #52728d;
+      border-radius: 50%;
+      background: #0c2032;
+      color: var(--yellow);
+      font-family: var(--serif);
+      font-size: 46px;
+      letter-spacing: -.08em;
+      transform: translateX(-50%);
+    }
+    .portrait-label {
+      position: absolute;
+      right: 24px;
+      bottom: 23px;
+      left: 24px;
+      color: white;
+      font-size: 12px;
+      letter-spacing: .03em;
+      text-align: center;
+      text-shadow: 0 1px 5px #0009;
+    }
+    .section { padding-block: 92px; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.06em;
+      line-height: 1.05;
+    }
+    .section-note { max-width: 330px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .profile-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .profile-card { min-width: 0; margin: 0; }
+    .profile-card img {
+      display: block;
+      width: 100%;
+      height: 235px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #102b43;
+      object-fit: cover;
+      object-position: center;
+    }
+    .profile-card:nth-child(2) img { object-fit: contain; background: #f5f7fa; }
+    .profile-card figcaption { padding: 11px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .profile-card figcaption strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 13px; }
+    .experience-list { border-top: 1px solid var(--line); }
+    .experience-item {
+      display: grid;
+      grid-template-columns: 1.15fr 1.3fr .55fr;
+      gap: 24px;
+      align-items: start;
+      padding: 21px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .experience-item h3, .education-item h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -.025em;
+    }
+    .experience-item p, .education-item p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .experience-item ul {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .experience-dates { color: var(--muted); font-size: 12px; text-align: right; }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .education-item {
+      min-height: 145px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .education-year { display: block; margin-bottom: 17px; color: var(--yellow); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    .about-photo {
+      width: 100%;
+      max-height: 430px;
+      margin-top: 27px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .photo-caption { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .about-copy { max-width: 570px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .about-copy p:first-child { margin-top: 0; color: var(--ink); font-family: var(--serif); font-size: 25px; line-height: 1.45; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .skill {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .contact-section { padding-block: 88px; border-top: 1px solid var(--line); background: var(--navy-deep); color: var(--ink); }
+    .contact-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 35px; }
+    .contact-section .section-kicker { color: var(--yellow); }
+    .contact-section h2 { max-width: 600px; font-size: clamp(42px, 6vw, 72px); }
+    .contact-copy { max-width: 410px; margin: 18px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .contact-button { flex: 0 0 auto; padding: 15px 20px; border-radius: 999px; background: var(--yellow); color: var(--paper); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .contact-button:hover { background: white; }
+    .contact-details p { margin: 16px 0 0; color: var(--muted); font-size: 13px; text-align: right; }
+    .contact-details p a { text-decoration: none; }
+    .contact-details p a:hover { color: white; text-decoration: underline; }
+    footer { padding-block: 22px; background: var(--navy-deep); color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #ffffff36; padding-top: 19px; font-size: 11px; }
+    .footer-links { display: flex; gap: 19px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: white; }
+    :focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+
+    .cv-dialog {
+      width: min(920px, calc(100% - 32px));
+      max-height: 94vh;
+      padding: 20px;
+      overflow: hidden;
+      border: 1px solid #35516b;
+      border-radius: 12px;
+      background: #0a1c2d;
+      color: var(--ink);
+    }
+    .cv-dialog::backdrop { background: rgba(2, 8, 15, .88); backdrop-filter: blur(5px); }
+    .cv-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+    .cv-dialog-header h2 { font-family: var(--sans); font-size: 18px; font-weight: 600; letter-spacing: 0; }
+    .cv-dialog-header form { margin: 0; }
+    .cv-close {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .cv-download { display: inline-block; margin-bottom: 14px; color: var(--yellow); font-size: 12px; }
+    .cv-preview { max-height: calc(94vh - 120px); overflow: auto; text-align: center; }
+    .cv-preview img { display: block; width: auto; max-width: 100%; max-height: calc(94vh - 125px); margin: 0 auto; object-fit: contain; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav {
+        position: absolute;
+        z-index: 2;
+        top: 70px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .nav.is-open { display: flex; flex-direction: column; }
+      .nav a { padding: 13px 0; }
+      .nav .nav-contact { margin-top: 7px; padding: 11px 15px; text-align: center; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 68px 72px; }
+      .hero-copy { order: 0; }
+      .portrait-card { min-height: 310px; max-width: 400px; width: 100%; margin-inline: auto; }
+      .portrait-card::before { top: 14px; }
+      .portrait-orbit { top: 60px; }
+      .portrait-initials { top: 95px; }
+      .section { padding-block: 68px; }
+      .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 28px; }
+      .profile-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+      .profile-card img { height: 220px; }
+      .about-grid { grid-template-columns: 1fr; gap: 26px; }
+      .experience-item { grid-template-columns: 1fr auto; gap: 5px 16px; }
+      .experience-item > div:nth-child(2) { grid-column: 1 / -1; }
+      .experience-dates { grid-column: 2; grid-row: 1; }
+      .education-grid { grid-template-columns: 1fr; gap: 12px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      .contact-details p { text-align: left; }
+    }
+    @media (max-width: 420px) {
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .footer-inner { flex-direction: column; }
+      .profile-gallery { grid-template-columns: 1fr; }
+      .profile-card img { height: auto; max-height: 380px; aspect-ratio: 4 / 3; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="Sallieu Kamara, home">sallieu<span>kamara.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ICT &amp; Graphics Design Professional</div>
+        <h1>Hi, I’m<br><em>Sallieu Kamara.</em></h1>
+        <p class="intro">I create visual communication materials, build for the web, support ICT and audiovisual systems, and train users. I’m passionate about delivering creative solutions and driving digital innovation.</p>
+        <div class="hero-actions">
+          <a class="button" href="#experience">Explore my experience <span aria-hidden="true">↓</span></a>
+          <button class="cv-button" id="open-cv" type="button">View my CV <span aria-hidden="true">↗</span></button>
+          <a class="text-link" href="mailto:sallieukamara2003@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <div class="portrait-card">
+        <img class="portrait-photo" src="assets/sallieu-kamara.jpg" alt="Portrait of Sallieu Kamara">
+        <div class="portrait-label">Sallieu Kamara · ICT Professional</div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Profile &amp; milestones</p>
+            <h2>People, practice,<br>progress.</h2>
+          </div>
+          <p class="section-note">A few moments from my professional journey, creative work, and continued learning.</p>
+        </div>
+        <div class="profile-gallery">
+          <figure class="profile-card">
+            <img src="assets/sallieu-community-event.jpg" alt="Sallieu at an event for the National Panel of Youth with Disabilities">
+            <figcaption><strong>Inclusion in action</strong>Taking part in a youth disability advocacy gathering.</figcaption>
+          </figure>
+          <figure class="profile-card">
+            <img src="assets/sallieu-certificate.jpg" alt="Sallieu receives a certificate at the PrimeNet Vibe Coding Edition">
+            <figcaption><strong>A learning milestone</strong>Recognized at the PrimeNet Vibe Coding Edition.</figcaption>
+          </figure>
+          <figure class="profile-card">
+            <img src="assets/sallieu-portrait.png" alt="Professional portrait of Sallieu Kamara in a light blue shirt and tie">
+            <figcaption><strong>Professional portrait</strong>Bringing technical and creative skills to every opportunity.</figcaption>
+          </figure>
+          <figure class="profile-card">
+            <img src="assets/sallieu-community.jpg" alt="Candid photo of Sallieu Kamara seated at a venue">
+            <figcaption><strong>A personal moment</strong>A candid snapshot from my journey beyond the workspace.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Professional experience · 2021—Present</p>
+            <h2>Creative work.<br>Practical impact.</h2>
+          </div>
+          <p class="section-note">From graphic design and web development to ICT support, multimedia, and training.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item">
+            <div><h3>Web Designer, Graphics Designer &amp; IT Support Officer</h3></div>
+            <div><p>B-Tech Digital Tutions</p></div>
+            <span class="experience-dates">2025—Present</span>
+            <ul>
+              <li>Design promotional graphics, flyers, posters, and digital content.</li>
+              <li>Provide technical support, troubleshoot ICT systems, and create client communication and branding materials.</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <div><h3>Graphics Designer</h3></div>
+            <div><p>Murray Enterprise</p></div>
+            <span class="experience-dates">2025—Present</span>
+            <ul>
+              <li>Create graphics, logos, banners, and promotional materials.</li>
+              <li>Develop visual concepts for marketing and public engagement.</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <div><h3>Web Designer, Graphics Designer &amp; IT Support Officer</h3></div>
+            <div><p>Luminous Technology</p></div>
+            <span class="experience-dates">2021—2025</span>
+            <ul>
+              <li>Designed graphics and multimedia materials, maintained IT systems, and supported users.</li>
+              <li>Assisted with digital communication and content development.</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <div><h3>Lecturer, IT Lab Coordinator &amp; Short Course Programme Coordinator</h3></div>
+            <div><p>Malik Bin Anas College of West Africa</p></div>
+            <span class="experience-dates">2022—Present</span>
+            <ul>
+              <li>Coordinate ICT laboratory activities and multimedia presentations.</li>
+              <li>Train students in ICT applications and digital tools; manage technical resources and learning technologies.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Learning &amp; development</p>
+            <h2>Education.</h2>
+          </div>
+          <p class="section-note">Formal study and practical training in computer science, information systems, ICT, and media.</p>
+        </div>
+        <div class="education-grid">
+          <article class="education-item">
+            <span class="education-year">2025—Present</span>
+            <h3>Bachelor’s in Computer Science</h3>
+            <p>Milton Margai Technical University · In progress</p>
+          </article>
+          <article class="education-item">
+            <span class="education-year">2021—2024</span>
+            <h3>BSc in Information Systems</h3>
+            <p>Institute of Public Administration and Management</p>
+          </article>
+          <article class="education-item">
+            <span class="education-year">2021—2022</span>
+            <h3>Certificate in ICT, Video &amp; Audio Editing</h3>
+            <p>Dorothy Springer Trust ICT Training Centre</p>
+          </article>
+          <article class="education-item">
+            <span class="education-year">2016</span>
+            <h3>Certificate in Microsoft Application Packages</h3>
+            <p>Bokum Computer Training Center</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="section-kicker">A little about me</p>
+          <h2>Technology<br>with purpose.</h2>
+        </div>
+        <div class="about-copy">
+          <p>I’m an innovative ICT and graphics design professional who brings together visual creativity, technical support, web development, and training.</p>
+          <p>I’ve created visual communication and multimedia materials, supported users and technical systems, and trained people to work confidently with digital tools. I’m currently pursuing a BSc in Computer Science at Milton Margai Technical University and am seeking to contribute my technical and creative skills in an Audio-Visual or Graphics Design Officer role.</p>
+          <p>I speak English and Krio. References are available upon request.</p>
+          <div class="skills" aria-label="Areas of expertise">
+            <span class="skill">Graphic design &amp; branding</span>
+            <span class="skill">Web design &amp; development</span>
+            <span class="skill">Audio-visual support</span>
+            <span class="skill">IT support &amp; troubleshooting</span>
+            <span class="skill">Multimedia content</span>
+            <span class="skill">Video conferencing</span>
+            <span class="skill">Adobe Photoshop</span>
+            <span class="skill">Adobe Illustrator</span>
+            <span class="skill">Canva</span>
+            <span class="skill">Microsoft Office</span>
+            <span class="skill">Presentation design</span>
+            <span class="skill">Training &amp; mentoring</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="section-kicker">Get in touch</p>
+          <h2>Let’s work<br>together.</h2>
+          <p class="contact-copy">For opportunities, collaboration, ICT support, or community initiatives, reach out by email or phone.</p>
+        </div>
+        <div class="contact-details">
+          <a class="contact-button" href="mailto:sallieukamara2003@gmail.com">sallieukamara2003@gmail.com <span aria-hidden="true">↗</span></a>
+          <p><a href="tel:+23288877469">+232 88 877469</a> <span aria-hidden="true">·</span> <a href="tel:+23275028644">+232 75 028644</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2025</span> Sallieu Kamara · Freetown, Sierra Leone</span>
+      <div class="footer-links">
+        <a href="mailto:sallieukamara2003@gmail.com">Email ↗</a>
+        <a href="tel:+23288877469">Call ↗</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-dialog-header">
+      <h2 id="cv-dialog-title">Sallieu Kamara — CV</h2>
+      <form method="dialog"><button class="cv-close" aria-label="Close CV">Close ×</button></form>
+    </div>
+    <a class="cv-download" href="assets/sallieu-cv.jpg" download="Sallieu-Kamara-CV.jpg">Download CV image</a>
+    <div class="cv-preview">
+      <img src="assets/sallieu-cv.jpg" alt="Sallieu Kamara's curriculum vitae">
+    </div>
+  </dialog>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const siteNav = document.querySelector("#site-nav");
+    const cvDialog = document.querySelector("#cv-dialog");
+    const openCvButton = document.querySelector("#open-cv");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      siteNav.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+      }
+    });
+
+    openCvButton.addEventListener("click", () => cvDialog.showModal());
+    cvDialog.addEventListener("click", (event) => {
+      if (event.target === cvDialog) cvDialog.close();
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
